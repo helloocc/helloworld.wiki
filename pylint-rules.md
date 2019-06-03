@@ -3,4 +3,6 @@
 ```
 [MESSAGES CONTROL]
 disable=C0111,
+        C0301,
+        W0703,
 ```
