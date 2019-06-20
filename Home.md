@@ -46,3 +46,7 @@ a.c
 ```
 /sbin/ifconfig eth0|grep inet|grep -v 127.0.0.1|grep -v inet6|awk '{print $2}'|tr -d "addr:"
 ```
+### 计算时间差
+```
+start=$(date +%s) && sleep 2 && end=$(date +%s) && echo $(( $end - $start ))
+```
