@@ -1,4 +1,19 @@
-### 字符串截取
+#### 获取文件目录
+```
+WORKSPACE=$(readlink -f $(dirname $0)/..)
+WORKSPACE=$(cd $(dirname $0)/..; pwd)
+```
+
+#### 获取ip地址
+```
+/sbin/ifconfig eth0|grep inet|grep -v 127.0.0.1|grep -v inet6|awk '{print $2}'|tr -d "addr:"
+```
+#### 计算时间差
+```
+start=$(date +%s) && sleep 2 && end=$(date +%s) && echo $(( $end - $start ))
+```
+
+#### 字符串截取
 ```bash
 var="http://example/a.com"
 
@@ -42,11 +57,3 @@ echo ${var:0-start:len}
 a.c
 ```
 
-### 获取ip地址
-```
-/sbin/ifconfig eth0|grep inet|grep -v 127.0.0.1|grep -v inet6|awk '{print $2}'|tr -d "addr:"
-```
-### 计算时间差
-```
-start=$(date +%s) && sleep 2 && end=$(date +%s) && echo $(( $end - $start ))
-```
