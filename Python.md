@@ -1,4 +1,17 @@
+- 获取工作目录
+```py
+from os.path import dirname, abspath
+FILE_PATH = abspath(__file__)
+DIR_PATH = dirname(abspath(__file__))
+PAR_DIR = dirname(dirname(abspath(__file__)))
+```
+
 - 去除文件空白行
-``` 
+```py
 lines = list(filter(None, (line.strip() for line in reader)))
+```
+
+- 每隔n个字符切割字符串
+```py
+lines = [_str[idx:idx+n] for idx,val in enumerate(_str) if idx % n == 0]
 ```
