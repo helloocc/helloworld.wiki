@@ -16,6 +16,11 @@ lines = list(filter(None, (line.strip() for line in reader)))
 lines = [_str[idx:idx+n] for idx,val in enumerate(_str) if idx % n == 0]
 ```
 
+- 列表生成式
+```py
+nums = [[0 for y in range(2)] for x in range(5)]
+```
+
 - 字典按values值逆序排序
 ```py
 sorted(result.items(), key=lambda item: item[1], reverse=True)
