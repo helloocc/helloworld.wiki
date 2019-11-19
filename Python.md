@@ -20,3 +20,10 @@ lines = [_str[idx:idx+n] for idx,val in enumerate(_str) if idx % n == 0]
 ```py
 sorted(result.items(), key=lambda item: item[1], reverse=True)
 ```
+- 列表排序，0移到最后
+```py
+nums = [2, 0, 0, 1, 5]
+nums.sort(key=bool, reverse=True)
+
+# nums = [2, 1, 5, 0, 0]
+```
