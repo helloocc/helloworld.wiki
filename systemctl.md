@@ -1,5 +1,6 @@
+vim /usr/lib/systemd/system/xxx.service
+
 ```
-# /usr/lib/systemd/system/xxx.service
 [Unit]
 Description=Devpi Server
 After=syslog.target network.target
@@ -13,3 +14,4 @@ Restart=on-failure
 [Install]
 WantedBy=multi-user.target
 ```
+systemctl daemon-reload 
