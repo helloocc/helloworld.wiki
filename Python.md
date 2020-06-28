@@ -8,6 +8,19 @@
 > 虽然多线程在并行计算场景下无法带来好处，但是在阻塞式IO场景下，却仍然可以起到提高效率的作用。这是因为阻塞式IO场景下，线程在执行IO操作时并不需要占用CPU时间，此时阻塞IO的线程可以被 挂起的同时继续执行IO操作，而让出CPU时间给其他线程执行非IO操作。这样一来，多线程并行IO操作 就可以起到提高运行效率的作用了。
 综上，Python的标准实现CPython，由于GIL的存在，同一个时刻只能运行一个线程，无法充分利用多CPU提升运算效率，因此Python的多线程适用于阻塞式IO的场景，不适用于并行计算的场景。 
 
+- 编码与解码
+> 编码就是编成字节码。字符串根据utf8编码encode为字节码，字节解码decode对应的字符串。
+```
+有一个UTF-8编码的文件，需要转码成GBK编码的文件：decode('utf-8') —> encode('gbk')，注意这里文件就是字节码。
+字符转成字节的方法: encode('utf8')
+
+decode('utf8') --> unicode --> encode('gbk')
+   |                                |   
+ utf8                              gbk
+   |                                |   
+encode('utf8') <-- unicode <-- decode('gbk')
+```
+
 - 获取工作目录
 ```py
 from os.path import dirname, abspath
