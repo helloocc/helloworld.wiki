@@ -125,7 +125,7 @@ sshpass -p'password' scp root@ip:/root/pytest.html $WORKSPACE/pytest.html
 ---
 
 ### systemctl
-1. vim /usr/lib/systemd/system/xxx.service
+1. centos: `/usr/lib/systemd/system/xxx.service`  ubuntu: `/lib/systemd/system/xxx.service`
 ```
 [Unit]
 Description=Devpi Server
