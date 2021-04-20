@@ -142,6 +142,7 @@ WantedBy=multi-user.target
 ```
 
 2. `systemctl daemon-reload`
+3. `systemctl enable xxx.service`
 
 # Python
 ### GIL
