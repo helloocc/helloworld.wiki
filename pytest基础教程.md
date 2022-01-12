@@ -48,7 +48,7 @@
     @pytest.fixture
     def smtp_connection():
         import smtplib
-        return smtplib.SMTP("smtp.huawei.com", 587, timeout=5)
+        return smtplib.SMTP("smtp.mail.com", 587, timeout=5)
     
     def test_ehlo(smtp_connection):
         response, msg = smtp_connection.ehlo()
@@ -65,7 +65,7 @@
     
     @pytest.fixture(scope="module")
     def smtp_connection():
-        return smtplib.SMTP("smtp.huawei.com", 587, timeout=5)
+        return smtplib.SMTP("smtp.mail.com", 587, timeout=5)
 
     # content of test_example_01.py
     def test_ehlo(smtp_connection):
@@ -82,7 +82,7 @@
 ```
     # content of test_example_03.py
 
-    @pytest.fixture(scope="module", params=["smtp.huawei.com", "smtp.gmail.com"])
+    @pytest.fixture(scope="module", params=["smtp.gmail.com", "smtp.mail.com"])
     def smtp_connection2(request):
         smtp_connection = smtplib.SMTP(request.param, 587, timeout=5)
         yield smtp_connection
@@ -93,8 +93,8 @@
     response, msg = smtp_connection2.ehlo()
     assert response == 250
 
-    test_example_03.py::test_ehlo2[smtp.huawei.com] PASSED [ 50%]
-    test_example_03.py::test_ehlo2[smtp.gmail.com] ERROR [100%]
+    test_example_03.py::test_ehlo2[smtp.gmail.com] PASSED [ 50%]
+    test_example_03.py::test_ehlo2[smtp.mail.com] ERROR [100%]
 ```
 
 ### 参数化测试函数
