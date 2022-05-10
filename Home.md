@@ -7,7 +7,8 @@
   * [SSH](#ssh)  
      * [秘钥登录堡垒机](#秘钥登录堡垒机)   
      * [远程执行命令](#远程执行命令)  
-  * [systemctl](#systemctl)  
+  * [systemctl](#systemctl) 
+  * [mysql](#mysql)  
 * [Python](#python)  
   * [GIL](#gil)  
   * [编码与解码](#编码与解码)  
@@ -143,6 +144,25 @@ WantedBy=multi-user.target
 
 2. `systemctl daemon-reload`
 3. `systemctl enable xxx.service`
+---
+
+### mysql
+```sh
+# 迁移数据库全部表结构(不包含数据)
+mysqldump --opt -uroot -p[password] -d [old_database] | mysql -uroot -p[paasword] [new_databse]
+
+# 迁移单表结构和数据
+mysqldump -uroot -p[password]  -B [old_database] --tables [table_name] | mysql -uroot -p[password] [new_database]
+
+# 导出
+mysqldump -uroot -p[password] dbname > dbname.sql 
+mysqldump -uroot -p[password] --all-databases > data.sql
+
+# 导入方法1
+mysql -uroot -p[password] < data.sql
+# 导入方法2
+mysql> source data.sql;
+```
 
 # Python
 ### GIL
