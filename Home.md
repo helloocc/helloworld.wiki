@@ -228,6 +228,12 @@ nums.sort(key=bool, reverse=True)
 
 # nums = [2, 1, 5, 0, 0]
 ```
+- json导出对象
+```py
+with open('result.json', 'w') as writer:
+    json.dump(my_obj, writer, default=lambda o: o.__dict__, ensure_ascii=False, indent=4)
+```
+
 ---
 
 ### Pylint
